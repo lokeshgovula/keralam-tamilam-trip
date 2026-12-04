@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <!-- Quiet Single-Row Header -->
@@ -251,11 +252,11 @@
     </div>
   </footer>
 
-  <!-- Calendar & Alert Guide Modal -->
+  <!-- Add to Calendar & Alert Guide Modal -->
   <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="calendarModalTitle">Calendar alerts setup</h3>
+        <h3 id="calendarModalTitle">Add trip to your calendar</h3>
         <button type="button" class="modal-close" id="btnCloseModal" aria-label="Close modal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -265,25 +266,49 @@
       </div>
       <div class="modal-body">
         <p>
-          <strong>Add to Calendar</strong> creates a standard calendar file (<code>Keralam-Trip-2026-2027.ics</code>) containing all 21 stops in IST with two built-in reminders on every event:
+          Add all <strong>21 stops</strong> (29 Dec 2026 – 3 Jan 2027, IST) directly to your calendar without downloading or uploading files manually.
         </p>
-        <ul class="alert-rules-list">
-          <li><span class="rule-time">30 min before</span> Wrap up the previous stop and prepare for transit</li>
-          <li><span class="rule-time">10 min before</span> Final departure and boarding notice</li>
-        </ul>
 
         <div class="import-steps">
           <div class="import-step">
-            <h4>Apple Calendar (iPhone or Mac)</h4>
-            <p>Open the downloaded <code>.ics</code> file and select Add All. Both 30-minute and 10-minute alerts attach automatically.</p>
+            <h4>Direct calendar subscription (1 click)</h4>
+            <p>Opens your calendar app directly to add all dates and times from the live site.</p>
+            <div class="calendar-direct-actions">
+              <a class="btn btn-primary btn-sm" id="btnGoogleCalDirect" href="https://calendar.google.com/calendar/r?cid=https%3A%2F%2Flokeshgovula.github.io%2Fkeralam-tamilam-trip%2Fkeralam-trip.ics" target="_blank" rel="noopener noreferrer">
+                Open Google Calendar
+              </a>
+              <a class="btn btn-secondary btn-sm" id="btnWebcalDirect" href="webcal://lokeshgovula.github.io/keralam-tamilam-trip/keralam-trip.ics">
+                Apple / Outlook (webcal)
+              </a>
+            </div>
+            <p class="sync-status" id="directSubscribeStatus"></p>
+            <p class="step-note">Requires <code>keralam-trip.ics</code> to be live on GitHub Pages. Google URL subscriptions sync dates and times without custom 30m/10m popups; use Google Calendar auto-sync below for 30m and 10m reminders.</p>
           </div>
+
           <div class="import-step">
-            <h4>Google Calendar</h4>
-            <p>Import the file in <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer">Google Calendar Import</a> to add all 21 stops at once with 30-minute and 10-minute alerts.</p>
+            <h4>Google Calendar auto-sync with 30m &amp; 10m alerts</h4>
+            <p>Connect your Google Cloud OAuth Client ID once to insert all 21 stops directly into your primary Google Calendar with automatic <strong>30-min</strong> and <strong>10-min</strong> popup reminders.</p>
+            <div class="oauth-row">
+              <input type="text" class="oauth-input" id="googleClientIdInput" placeholder="Paste Google OAuth Client ID" aria-label="Google OAuth Client ID" />
+              <button type="button" class="btn btn-primary btn-sm" id="btnSyncGoogleApi">
+                Sync to Google Calendar
+              </button>
+            </div>
+            <p class="sync-status" id="googleSyncStatus"></p>
+            <details class="oauth-help">
+              <summary>How to get a free Google OAuth Client ID (1 min)</summary>
+              <ol>
+                <li>Open <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> and enable <strong>Google Calendar API</strong>.</li>
+                <li>Go to <strong>Credentials → Create Credentials → OAuth client ID → Web application</strong>.</li>
+                <li>Add Authorized JavaScript origins: <code>https://lokeshgovula.github.io</code> and <code>http://127.0.0.1:8765</code>.</li>
+                <li>Copy the Client ID ending in <code>.apps.googleusercontent.com</code> and paste it above.</li>
+              </ol>
+            </details>
           </div>
+
           <div class="import-step">
-            <h4>Browser notifications</h4>
-            <p>Keep this tab open during travel to receive on-device alerts at 30 minutes and 10 minutes before each stop.</p>
+            <h4>Browser live alerts (30m &amp; 10m)</h4>
+            <p>Keep this page open while traveling to receive on-device alerts at 30 minutes and 10 minutes before each stop.</p>
             <div class="notif-row">
               <button type="button" class="btn btn-secondary btn-sm" id="btnEnableNotifications">
                 Enable browser notifications
@@ -293,9 +318,9 @@
           </div>
         </div>
       </div>
-      <div class="modal-footer">
+      <div class="modal-footer modal-footer--split">
+        <button type="button" class="btn-text-link" id="btnModalDownloadIcs">Offline fallback: download .ics</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseModalFooter">Close</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btnModalDownloadIcs">Add to Calendar</button>
       </div>
     </div>
   </div>
