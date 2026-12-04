@@ -6,11 +6,11 @@ METHOD:PUBLISH
 X-WR-CALNAME:Keralam Trip (29 Dec 2026 - 3 Jan 2027)
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
-UID:day-1-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+UID:blr-arrival-keralam-2026@tripplanner.local
+DTSTAMP:20261204T110008Z
 DTSTART:20261229T043000Z
 DTEND:20261229T053000Z
-SUMMARY:Hyderabad to Bengaluru & Ooty
+SUMMARY:Bengaluru arrival & Ooty departure
 LOCATION:Bengaluru\, Karnataka
 DESCRIPTION:Route: Hyd to Bengaluru arrival at 10:00\n\nReach Bengaluru a
  t 10:00 AM from Hyderabad\, freshen up\, and depart at 11:00 AM for the 7
@@ -22,26 +22,28 @@ STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Hyderabad to Bengaluru & Ooty (10:00 â€“ 11:00)
+DESCRIPTION:30 min alert: Bengaluru arrival & Ooty departure (10:00 – 11:
+ 00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Hyderabad to Bengaluru & Ooty (10:00 â€“ 11:00)
+DESCRIPTION:10 min alert: Bengaluru arrival & Ooty departure (10:00 – 11:
+ 00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ooty-evening-tea-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261229T123000Z
 DTEND:20261229T150000Z
 SUMMARY:Tea estates near Ooty Lake
 LOCATION:Ooty\, Tamil Nadu
-DESCRIPTION:Route: 7h drive from Bengaluru (11:00 â€“ 18:00)\n\nArrive in
-  Ooty at 6:00 PM and spend the evening walking through the tea estates ne
- ar Ooty Lake and lakeside viewpoints.\n\nGoogle Maps: https://www.google.
- com/maps/search/?api=1&query=Tea%20Estates%20near%20Ooty%20Lake%2C%20Ooty
- %2C%20Tamil%20Nadu
+DESCRIPTION:Route: 7h drive from Bengaluru (11:00 – 18:00)\n\nArrive in O
+ oty at 6:00 PM and spend the evening walking through the tea estates near
+  Ooty Lake and lakeside viewpoints.\n\nGoogle Maps: https://www.google.co
+ m/maps/search/?api=1&query=Tea%20Estates%20near%20Ooty%20Lake%2C%20Ooty%2
+ C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Tea%20Estates%20near%
  20Ooty%20Lake%2C%20Ooty%2C%20Tamil%20Nadu
 STATUS:CONFIRMED
@@ -58,107 +60,107 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ooty-pine-forest-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261229T233000Z
 DTEND:20261230T011500Z
 SUMMARY:Ooty Pine Forest
-LOCATION:Ooty â€“ Thalakunda Rd\, Tamil Nadu
-DESCRIPTION:Route: Morning circuit window: 05:00 â€“ 12:00\n\nStart early
-  in the Nilgiris among misty pine slopes before continuing toward Emerald
-  Lake and Pykara.\n\nGoogle Maps: https://www.google.com/maps/search/?api
- =1&query=Pine%20Forest%2C%20Ooty%2C%20Tamil%20Nadu
+LOCATION:Ooty – Thalakunda Rd\, Tamil Nadu
+DESCRIPTION:Route: Morning circuit window: 05:00 – 12:00\n\nStart early i
+ n the Nilgiris among misty pine slopes before continuing toward Emerald L
+ ake and Pykara.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1
+ &query=Pine%20Forest%2C%20Ooty%2C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Pine%20Forest%2C%20Oo
  ty%2C%20Tamil%20Nadu
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Ooty Pine Forest (05:00 â€“ 06:45)
+DESCRIPTION:30 min alert: Ooty Pine Forest (05:00 – 06:45)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Ooty Pine Forest (05:00 â€“ 06:45)
+DESCRIPTION:10 min alert: Ooty Pine Forest (05:00 – 06:45)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:emerald-lake-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261230T013000Z
 DTEND:20261230T030000Z
 SUMMARY:Emerald Lake\, Ooty
 LOCATION:Silent Valley\, Nilgiris\, Tamil Nadu
-DESCRIPTION:Route: Morning circuit Â· ~30 min from Pine Forest\n\nQuiet m
- ountain reservoir surrounded by Nilgiri tea gardens\, clearest in the ear
- ly morning light.\n\nGoogle Maps: https://www.google.com/maps/search/?api
- =1&query=Emerald%20Lake%2C%20Ooty%2C%20Tamil%20Nadu
+DESCRIPTION:Route: Morning circuit · ~30 min from Pine Forest\n\nQuiet mo
+ untain reservoir surrounded by Nilgiri tea gardens\, clearest in the earl
+ y morning light.\n\nGoogle Maps: https://www.google.com/maps/search/?api=
+ 1&query=Emerald%20Lake%2C%20Ooty%2C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Emerald%20Lake%2C%20O
  oty%2C%20Tamil%20Nadu
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Emerald Lake\, Ooty (07:00 â€“ 08:30)
+DESCRIPTION:30 min alert: Emerald Lake\, Ooty (07:00 – 08:30)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Emerald Lake\, Ooty (07:00 â€“ 08:30)
+DESCRIPTION:10 min alert: Emerald Lake\, Ooty (07:00 – 08:30)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pykara-falls-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261230T031500Z
 DTEND:20261230T050000Z
 SUMMARY:Pykara Waterfalls & Lake
 LOCATION:Pykara\, Nilgiris\, Tamil Nadu
-DESCRIPTION:Route: Morning circuit Â· Nilgiri falls & boathouse\n\nVisit 
- the stepped Pykara cascades bordered by shola forest and continue to Pyka
- ra Lake.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=
- Pykara%20Waterfalls%2C%20Ooty%2C%20Tamil%20Nadu
+DESCRIPTION:Route: Morning circuit · Nilgiri falls & boathouse\n\nVisit t
+ he stepped Pykara cascades bordered by shola forest and continue to Pykar
+ a Lake.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=P
+ ykara%20Waterfalls%2C%20Ooty%2C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Pykara%20Waterfalls%2
  C%20Ooty%2C%20Tamil%20Nadu
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Pykara Waterfalls & Lake (08:45 â€“ 10:30)
+DESCRIPTION:30 min alert: Pykara Waterfalls & Lake (08:45 – 10:30)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Pykara Waterfalls & Lake (08:45 â€“ 10:30)
+DESCRIPTION:10 min alert: Pykara Waterfalls & Lake (08:45 – 10:30)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ooty-lake-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261230T051500Z
 DTEND:20261230T063000Z
 SUMMARY:Ooty Lake
 LOCATION:Ooty Town\, Tamil Nadu
-DESCRIPTION:Route: Final stop of 05:00 â€“ 12:00 window\n\nConclude the O
- oty sightseeing loop at Ooty Lake surrounded by eucalyptus groves before 
- noon.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=Oot
- y%20Lake%2C%20Ooty%2C%20Tamil%20Nadu
+DESCRIPTION:Route: Final stop of 05:00 – 12:00 window\n\nConclude the Oot
+ y sightseeing loop at Ooty Lake surrounded by eucalyptus groves before no
+ on.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&query=Ooty%
+ 20Lake%2C%20Ooty%2C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Ooty%20Lake%2C%20Ooty
  %2C%20Tamil%20Nadu
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Ooty Lake (10:45 â€“ 12:00)
+DESCRIPTION:30 min alert: Ooty Lake (10:45 – 12:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Ooty Lake (10:45 â€“ 12:00)
+DESCRIPTION:10 min alert: Ooty Lake (10:45 – 12:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ooty-toy-train-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261230T063000Z
 DTEND:20261230T073000Z
 SUMMARY:Nilgiri Toy Train (Ooty to Coonoor)
@@ -174,75 +176,71 @@ STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Nilgiri Toy Train (Ooty to Coonoor) (12:00 â€“ 
- 13:00)
+DESCRIPTION:30 min alert: Nilgiri Toy Train (Ooty to Coonoor) (12:00 – 13
+ :00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Nilgiri Toy Train (Ooty to Coonoor) (12:00 â€“ 
- 13:00)
+DESCRIPTION:10 min alert: Nilgiri Toy Train (Ooty to Coonoor) (12:00 – 13
+ :00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:isha-foundation-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261230T113000Z
 DTEND:20261230T143000Z
 SUMMARY:Adiyogi & Isha Yoga Foundation
 LOCATION:Velliangiri Foothills\, Coimbatore\, Tamil Nadu
-DESCRIPTION:Route: 4h drive from Ooty (13:00 â€“ 17:00)\n\nLeave Ooty at 
- 1:00 PM and reach Isha Foundation at 5:00 PM. Visit Dhyanalinga and the 1
- 12-foot Adiyogi statue\, then take an hour for dinner before the 9:00 PM 
- drive to Munnar.\n\nGoogle Maps: https://www.google.com/maps/search/?api=
- 1&query=Adiyogi%20Isha%20Yoga%20Center%2C%20Coimbatore%2C%20Tamil%20Nadu
+DESCRIPTION:Route: 4h drive from Ooty (13:00 – 17:00)\n\nLeave Ooty at 1:
+ 00 PM and reach Isha Foundation at 5:00 PM. Visit Dhyanalinga and the 112
+ -foot Adiyogi statue\, then take an hour for dinner before the 9:00 PM dr
+ ive to Munnar.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&
+ query=Adiyogi%20Isha%20Yoga%20Center%2C%20Coimbatore%2C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Adiyogi%20Isha%20Yoga
  %20Center%2C%20Coimbatore%2C%20Tamil%20Nadu
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Adiyogi & Isha Yoga Foundation (17:00 â€“ 20:00
- )
+DESCRIPTION:30 min alert: Adiyogi & Isha Yoga Foundation (17:00 – 20:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Adiyogi & Isha Yoga Foundation (17:00 â€“ 20:00
- )
+DESCRIPTION:10 min alert: Adiyogi & Isha Yoga Foundation (17:00 – 20:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kolukkumalai-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261230T220000Z
 DTEND:20261231T023000Z
 SUMMARY:Kolukkumalai View Point (Jeep)
 LOCATION:Kolukkumalai\, Munnar Region
-DESCRIPTION:Route: 6h overnight drive from Isha (21:00 â€“ 03:30)\n\nArri
- ve in Munnar between 3:00 and 4:00 AM. Board a pre-booked 4x4 jeep to Kol
- ukkumalai View Point for sunrise above the cloud line.\n\nGoogle Maps: ht
- tps://www.google.com/maps/search/?api=1&query=Kolukkumalai%20Tea%20Estate
- %20Viewpoint%2C%20Munnar
+DESCRIPTION:Route: 6h overnight drive from Isha (21:00 – 03:30)\n\nArrive
+  in Munnar between 3:00 and 4:00 AM. Board a pre-booked 4x4 jeep to Koluk
+ kumalai View Point for sunrise above the cloud line.\n\nGoogle Maps: http
+ s://www.google.com/maps/search/?api=1&query=Kolukkumalai%20Tea%20Estate%2
+ 0Viewpoint%2C%20Munnar
 URL:https://www.google.com/maps/search/?api=1&query=Kolukkumalai%20Tea%20
  Estate%20Viewpoint%2C%20Munnar
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Kolukkumalai View Point (Jeep) (03:30 â€“ 08:00
- )
+DESCRIPTION:30 min alert: Kolukkumalai View Point (Jeep) (03:30 – 08:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Kolukkumalai View Point (Jeep) (03:30 â€“ 08:00
- )
+DESCRIPTION:10 min alert: Kolukkumalai View Point (Jeep) (03:30 – 08:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:munnar-zipline-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261231T030000Z
 DTEND:20261231T044500Z
 SUMMARY:Munnar Zip Line & Tea Hills
@@ -257,175 +255,173 @@ STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Munnar Zip Line & Tea Hills (08:30 â€“ 10:15)
+DESCRIPTION:30 min alert: Munnar Zip Line & Tea Hills (08:30 – 10:15)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Munnar Zip Line & Tea Hills (08:30 â€“ 10:15)
+DESCRIPTION:10 min alert: Munnar Zip Line & Tea Hills (08:30 – 10:15)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:athirappilly-falls-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261231T100000Z
 DTEND:20261231T123000Z
 SUMMARY:Athirappilly Waterfalls
 LOCATION:Chalakudy\, Thrissur\, Kerala
-DESCRIPTION:Route: 5h drive from Munnar (10:30 â€“ 15:30)\n\nReach Kerala
- 's widest waterfall along the Chalakudy River at 3:30 PM\, then depart af
- ter 6:00 PM for Kochi.\n\nGoogle Maps: https://www.google.com/maps/search
- /?api=1&query=Athirappilly%20Water%20Falls%2C%20Kerala
+DESCRIPTION:Route: 5h drive from Munnar (10:30 – 15:30)\n\nReach Kerala's
+  widest waterfall along the Chalakudy River at 3:30 PM\, then depart afte
+ r 6:00 PM for Kochi.\n\nGoogle Maps: https://www.google.com/maps/search/?
+ api=1&query=Athirappilly%20Water%20Falls%2C%20Kerala
 URL:https://www.google.com/maps/search/?api=1&query=Athirappilly%20Water%
  20Falls%2C%20Kerala
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Athirappilly Waterfalls (15:30 â€“ 18:00)
+DESCRIPTION:30 min alert: Athirappilly Waterfalls (15:30 – 18:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Athirappilly Waterfalls (15:30 â€“ 18:00)
+DESCRIPTION:10 min alert: Athirappilly Waterfalls (15:30 – 18:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fort-kochi-night-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261231T150000Z
 DTEND:20261231T163000Z
 SUMMARY:Fort Kochi & Beaches Night View
 LOCATION:Fort Kochi\, Ernakulam\, Kerala
-DESCRIPTION:Route: 2h 30m drive from Athirappilly (18:00 â€“ 20:30)\n\nAr
- rive in Kochi on New Year's Eve. Walk along the lit Chinese fishing nets\
- , heritage streets\, and Fort Kochi beach.\n\nGoogle Maps: https://www.go
- ogle.com/maps/search/?api=1&query=Fort%20Kochi%20Beach%2C%20Kochi%2C%20Ke
- rala
+DESCRIPTION:Route: 2h 30m drive from Athirappilly (18:00 – 20:30)\n\nArri
+ ve in Kochi on New Year's Eve. Walk along the lit Chinese fishing nets\, 
+ heritage streets\, and Fort Kochi beach.\n\nGoogle Maps: https://www.goog
+ le.com/maps/search/?api=1&query=Fort%20Kochi%20Beach%2C%20Kochi%2C%20Kera
+ la
 URL:https://www.google.com/maps/search/?api=1&query=Fort%20Kochi%20Beach%
  2C%20Kochi%2C%20Kerala
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Fort Kochi & Beaches Night View (20:30 â€“ 22:0
- 0)
+DESCRIPTION:30 min alert: Fort Kochi & Beaches Night View (20:30 – 22:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Fort Kochi & Beaches Night View (20:30 â€“ 22:0
- 0)
+DESCRIPTION:10 min alert: Fort Kochi & Beaches Night View (20:30 – 22:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kochi-marine-nye-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20261231T163000Z
 DTEND:20261231T201500Z
-SUMMARY:Marine Drive Boat & New Year CafÃ©
+SUMMARY:Marine Drive Boat & New Year Café
 LOCATION:Marine Drive\, Kochi\, Kerala
 DESCRIPTION:Route: Midnight celebration in Kochi\n\nTake a boat ride alon
  g Marine Drive's illuminated backwater front and celebrate midnight at a 
- cafÃ© before leaving Kochi at 2:00 AM.\n\nGoogle Maps: https://www.google
- .com/maps/search/?api=1&query=Marine%20Drive%2C%20Kochi%2C%20Kerala
+ café before leaving Kochi at 2:00 AM.\n\nGoogle Maps: https://www.google.
+ com/maps/search/?api=1&query=Marine%20Drive%2C%20Kochi%2C%20Kerala
 URL:https://www.google.com/maps/search/?api=1&query=Marine%20Drive%2C%20K
  ochi%2C%20Kerala
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Marine Drive Boat & New Year CafÃ© (22:00 â€“ 0
- 1:45)
+DESCRIPTION:30 min alert: Marine Drive Boat & New Year Café (22:00 – 01:4
+ 5)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Marine Drive Boat & New Year CafÃ© (22:00 â€“ 0
- 1:45)
+DESCRIPTION:10 min alert: Marine Drive Boat & New Year Café (22:00 – 01:4
+ 5)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:varkala-cliff-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270101T013000Z
 DTEND:20270101T043000Z
 SUMMARY:Varkala Cliff & Beach
 LOCATION:Varkala\, Thiruvananthapuram\, Kerala
-DESCRIPTION:Route: 5h drive from Kochi (02:00 â€“ 07:00)\n\nArrive at 7:0
- 0 AM along Varkala's red laterite cliffside overlooking Papanasam Beach. 
- Breakfast by the coast before a 10:00 AM departure.\n\nGoogle Maps: https
- ://www.google.com/maps/search/?api=1&query=Varkala%20Cliff%20and%20Beach%
- 2C%20Kerala
+DESCRIPTION:Route: 5h drive from Kochi (02:00 – 07:00)\n\nArrive at 7:00 
+ AM along Varkala's red laterite cliffside overlooking Papanasam Beach. Br
+ eakfast by the coast before a 10:00 AM departure.\n\nGoogle Maps: https:/
+ /www.google.com/maps/search/?api=1&query=Varkala%20Cliff%20and%20Beach%2C
+ %20Kerala
 URL:https://www.google.com/maps/search/?api=1&query=Varkala%20Cliff%20and
  %20Beach%2C%20Kerala
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Varkala Cliff & Beach (07:00 â€“ 10:00)
+DESCRIPTION:30 min alert: Varkala Cliff & Beach (07:00 – 10:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Varkala Cliff & Beach (07:00 â€“ 10:00)
+DESCRIPTION:10 min alert: Varkala Cliff & Beach (07:00 – 10:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:jatayu-center-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270101T053000Z
 DTEND:20270101T083000Z
 SUMMARY:Jatayu Earth's Center
 LOCATION:Chadayamangalam\, Kollam\, Kerala
-DESCRIPTION:Route: 1h drive from Varkala (10:00 â€“ 11:00)\n\nSpend three
-  hours atop Jatayu Para exploring the monumental sculpture and cable-car 
- views before heading to Thiruvananthapuram at 2:00 PM.\n\nGoogle Maps: ht
- tps://www.google.com/maps/search/?api=1&query=Jatayu%20Earth's%20Center%2
- C%20Chadayamangalam%2C%20Kerala
+DESCRIPTION:Route: 1h drive from Varkala (10:00 – 11:00)\n\nSpend three h
+ ours atop Jatayu Para exploring the monumental sculpture and cable-car vi
+ ews before heading to Thiruvananthapuram at 2:00 PM.\n\nGoogle Maps: http
+ s://www.google.com/maps/search/?api=1&query=Jatayu%20Earth's%20Center%2C%
+ 20Chadayamangalam%2C%20Kerala
 URL:https://www.google.com/maps/search/?api=1&query=Jatayu%20Earth's%20Ce
  nter%2C%20Chadayamangalam%2C%20Kerala
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Jatayu Earth's Center (11:00 â€“ 14:00)
+DESCRIPTION:30 min alert: Jatayu Earth's Center (11:00 – 14:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Jatayu Earth's Center (11:00 â€“ 14:00)
+DESCRIPTION:10 min alert: Jatayu Earth's Center (11:00 – 14:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:padmanabhaswamy-temple-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270101T100000Z
 DTEND:20270101T133000Z
 SUMMARY:Sree Padmanabhaswamy Temple
 LOCATION:East Fort\, Thiruvananthapuram\, Kerala
-DESCRIPTION:Route: 1h 30m drive from Jatayu (14:00 â€“ 15:30)\n\nReach Th
- iruvananthapuram at 3:30 PM\, freshen up\, and enter Sree Padmanabhaswamy
-  Temple for evening darshanam before closing at 7:00 PM.\n\nGoogle Maps: 
- https://www.google.com/maps/search/?api=1&query=Sree%20Padmanabhaswamy%20
- Temple%2C%20Thiruvananthapuram%2C%20Kerala
+DESCRIPTION:Route: 1h 30m drive from Jatayu (14:00 – 15:30)\n\nReach Thir
+ uvananthapuram at 3:30 PM\, freshen up\, and enter Sree Padmanabhaswamy T
+ emple for evening darshanam before closing at 7:00 PM.\n\nGoogle Maps: ht
+ tps://www.google.com/maps/search/?api=1&query=Sree%20Padmanabhaswamy%20Te
+ mple%2C%20Thiruvananthapuram%2C%20Kerala
 URL:https://www.google.com/maps/search/?api=1&query=Sree%20Padmanabhaswam
  y%20Temple%2C%20Thiruvananthapuram%2C%20Kerala
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Sree Padmanabhaswamy Temple (15:30 â€“ 19:00)
+DESCRIPTION:30 min alert: Sree Padmanabhaswamy Temple (15:30 – 19:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Sree Padmanabhaswamy Temple (15:30 â€“ 19:00)
+DESCRIPTION:10 min alert: Sree Padmanabhaswamy Temple (15:30 – 19:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kanyakumari-night-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270101T160000Z
 DTEND:20270101T173000Z
 SUMMARY:Kanyakumari Beach Night View & Hotel Stay
@@ -442,18 +438,18 @@ BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
 DESCRIPTION:30 min alert: Kanyakumari Beach Night View & Hotel Stay (21:3
- 0 â€“ 23:00)
+ 0 – 23:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
 DESCRIPTION:10 min alert: Kanyakumari Beach Night View & Hotel Stay (21:3
- 0 â€“ 23:00)
+ 0 – 23:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:kanyakumari-morning-temple-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270102T003000Z
 DTEND:20270102T053000Z
 SUMMARY:Kanyakumari Sunrise & Bhagavathy Amman Temple
@@ -470,74 +466,72 @@ BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
 DESCRIPTION:30 min alert: Kanyakumari Sunrise & Bhagavathy Amman Temple (
- 06:00 â€“ 11:00)
+ 06:00 – 11:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
 DESCRIPTION:10 min alert: Kanyakumari Sunrise & Bhagavathy Amman Temple (
- 06:00 â€“ 11:00)
+ 06:00 – 11:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:madurai-meenakshi-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270102T110000Z
 DTEND:20270102T153000Z
 SUMMARY:Meenakshi Amman Temple\, Madurai
 LOCATION:Madurai Main\, Madurai\, Tamil Nadu
-DESCRIPTION:Route: 4h drive from Kanyakumari (11:00 â€“ 16:00 Â· Lunch on
-  route)\n\nStop for lunch en route and reach Madurai by 4:00 PM. Enter Me
- enakshi Amman Temple at 4:30 PM\, then have dinner before the 8-hour driv
- e to Bengaluru.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1
- &query=Meenakshi%20Amman%20Temple%2C%20Madurai%2C%20Tamil%20Nadu
+DESCRIPTION:Route: 4h drive from Kanyakumari (11:00 – 16:00 · Lunch on ro
+ ute)\n\nStop for lunch en route and reach Madurai by 4:00 PM. Enter Meena
+ kshi Amman Temple at 4:30 PM\, then have dinner before the 8-hour drive t
+ o Bengaluru.\n\nGoogle Maps: https://www.google.com/maps/search/?api=1&qu
+ ery=Meenakshi%20Amman%20Temple%2C%20Madurai%2C%20Tamil%20Nadu
 URL:https://www.google.com/maps/search/?api=1&query=Meenakshi%20Amman%20T
  emple%2C%20Madurai%2C%20Tamil%20Nadu
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: Meenakshi Amman Temple\, Madurai (16:30 â€“ 21:
- 00)
+DESCRIPTION:30 min alert: Meenakshi Amman Temple\, Madurai (16:30 – 21:00
+ )
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: Meenakshi Amman Temple\, Madurai (16:30 â€“ 21:
- 00)
+DESCRIPTION:10 min alert: Meenakshi Amman Temple\, Madurai (16:30 – 21:00
+ )
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:iskcon-bangalore-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270103T003000Z
 DTEND:20270103T033000Z
 SUMMARY:ISKCON Sri Radha Krishna Temple
 LOCATION:Rajajinagar\, Bengaluru\, Karnataka
-DESCRIPTION:Route: 8h overnight drive from Madurai (~21:00 â€“ 06:00)\n\n
- Reach Bengaluru by 6:00 AM after the overnight highway drive from Madurai
-  and begin the final morning at ISKCON Temple.\n\nGoogle Maps: https://ww
- w.google.com/maps/search/?api=1&query=ISKCON%20Sri%20Radha%20Krishna%20Te
- mple%2C%20Rajajinagar%2C%20Bengaluru
+DESCRIPTION:Route: 8h overnight drive from Madurai (~21:00 – 06:00)\n\nRe
+ ach Bengaluru by 6:00 AM after the overnight highway drive from Madurai a
+ nd begin the final morning at ISKCON Temple.\n\nGoogle Maps: https://www.
+ google.com/maps/search/?api=1&query=ISKCON%20Sri%20Radha%20Krishna%20Temp
+ le%2C%20Rajajinagar%2C%20Bengaluru
 URL:https://www.google.com/maps/search/?api=1&query=ISKCON%20Sri%20Radha%
  20Krishna%20Temple%2C%20Rajajinagar%2C%20Bengaluru
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
-DESCRIPTION:30 min alert: ISKCON Sri Radha Krishna Temple (06:00 â€“ 09:0
- 0)
+DESCRIPTION:30 min alert: ISKCON Sri Radha Krishna Temple (06:00 – 09:00)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
-DESCRIPTION:10 min alert: ISKCON Sri Radha Krishna Temple (06:00 â€“ 09:0
- 0)
+DESCRIPTION:10 min alert: ISKCON Sri Radha Krishna Temple (06:00 – 09:00)
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:yelahanka-station-keralam-2026@tripplanner.local
-DTSTAMP:20261204T093946Z
+DTSTAMP:20261204T110008Z
 DTSTART:20270103T100000Z
 DTEND:20270103T110000Z
 SUMMARY:Yelahanka Junction (YNK) Railway Station
@@ -553,13 +547,13 @@ BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
 DESCRIPTION:30 min alert: Yelahanka Junction (YNK) Railway Station (15:30
-  â€“ 16:30)
+  – 16:30)
 END:VALARM
 BEGIN:VALARM
 TRIGGER:-PT10M
 ACTION:DISPLAY
 DESCRIPTION:10 min alert: Yelahanka Junction (YNK) Railway Station (15:30
-  â€“ 16:30)
+  – 16:30)
 END:VALARM
 END:VEVENT
 END:VCALENDAR
