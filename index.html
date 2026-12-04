@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keralam &amp; Western Ghats · 29 Dec 2026 – 3 Jan 2027</title>
+  <meta name="description" content="Six-day South India itinerary across Bengaluru, Ooty, Coimbatore, Munnar, Athirappilly, Kochi, Varkala, Thiruvananthapuram, Kanyakumari, and Madurai with Google Maps links and 30-minute and 10-minute calendar alerts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Quiet Single-Row Header -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon>
+        </svg>
+        <span class="brand-name">Keralam Trip</span>
+        <span class="brand-dates">29 Dec – 3 Jan</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary actions">
+        <a href="#routeSection" class="nav-link hide-sm">Essential timings</a>
+        <button type="button" class="nav-link-btn" id="btnCalendarHelp" aria-label="Alert guide">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="hide-sm">Alert guide</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddAllCalendarTop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Add to Calendar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Asymmetric Split Hero: Editorial Typography + Live Route Atlas Moment -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-meta">
+            <span>29 Dec 2026 – 3 Jan 2027</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span>6 days</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span id="statStopsCount">21 stops</span>
+          </p>
+
+          <h1 class="hero-title">Keralam &amp; the Western Ghats</h1>
+
+          <p class="hero-lead">
+            Six days by road and rail from Bengaluru through Ooty, Isha Foundation, Munnar, Athirappilly, Kochi, Varkala, Thiruvananthapuram, Kanyakumari, and Madurai, with direct Google Maps links and dual 30-minute and 10-minute alerts.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btnAddAllCalendarHero">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 15l2 2 4-4"></path>
+              </svg>
+              <span>Add to Calendar (30m &amp; 10m alerts)</span>
+            </button>
+
+            <button type="button" class="btn btn-secondary btn-lg" id="btnJumpRoute">
+              <span>View essential timings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Product / World Moment: South India Route Atlas Card -->
+        <aside class="atlas-card" aria-label="Interactive route map across South India">
+          <div class="atlas-head">
+            <div>
+              <span class="atlas-title">South India circuit</span>
+              <span class="atlas-sub">Click a stop on the map to filter that day</span>
+            </div>
+            <span class="atlas-code">IST · UTC+05:30</span>
+          </div>
+
+          <div class="atlas-body">
+            <div class="atlas-map-wrap">
+              <!-- Proportional geographic SVG loop: BLR -> Ooty -> Coimbatore -> Munnar -> Athirappilly -> Kochi -> Varkala -> TVM -> Kanyakumari -> Madurai -> BLR -->
+              <svg class="atlas-svg" viewBox="0 0 360 360" role="img" aria-label="Route map from Bengaluru through Ooty, Kerala coast, Kanyakumari, Madurai and back">
+                <!-- Subtle coastal landmass silhouette -->
+                <path class="atlas-land" d="M 96 18 L 284 18 L 318 118 L 296 226 L 236 334 L 214 342 L 166 280 L 116 196 L 82 104 Z" />
+                <!-- Latitude / longitude subtle reference grid -->
+                <line class="atlas-grid-line" x1="20" y1="90" x2="340" y2="90" />
+                <line class="atlas-grid-line" x1="20" y1="180" x2="340" y2="180" />
+                <line class="atlas-grid-line" x1="20" y1="270" x2="340" y2="270" />
+                <line class="atlas-grid-line" x1="120" y1="16" x2="120" y2="344" />
+                <line class="atlas-grid-line" x1="240" y1="16" x2="240" y2="344" />
+
+                <!-- Complete return loop dashed path -->
+                <path class="atlas-loop-back" d="M 224 328 L 252 214 L 194 46" />
+                <!-- Outbound & coastal main route -->
+                <path class="atlas-route" d="M 194 46 L 138 124 L 164 148 L 178 192 L 136 196 L 122 220 L 154 274 L 178 302 L 224 328" />
+
+                <!-- Interactive clickable route nodes -->
+                <g class="atlas-node" data-jump-day="day-1" tabindex="0" role="button" aria-label="Day 1: Bengaluru">
+                  <circle cx="194" cy="46" r="6" class="node-ring" />
+                  <circle cx="194" cy="46" r="3.5" class="node-dot" />
+                  <text x="206" y="49" class="node-label">Bengaluru · 29 Dec &amp; 3 Jan</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-2" tabindex="0" role="button" aria-label="Day 2: Ooty">
+                  <circle cx="138" cy="124" r="5.5" class="node-ring" />
+                  <circle cx="138" cy="124" r="3" class="node-dot" />
+                  <text x="128" y="122" text-anchor="end" class="node-label">Ooty</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-2" tabindex="0" role="button" aria-label="Day 2: Isha Coimbatore">
+                  <circle cx="164" cy="148" r="5" class="node-ring" />
+                  <circle cx="164" cy="148" r="3" class="node-dot" />
+                  <text x="174" y="151" class="node-label">Isha · 30 Dec</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-3" tabindex="0" role="button" aria-label="Day 3: Munnar">
+                  <circle cx="178" cy="192" r="5.5" class="node-ring" />
+                  <circle cx="178" cy="192" r="3" class="node-dot" />
+                  <text x="188" y="195" class="node-label">Munnar</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-3" tabindex="0" role="button" aria-label="Day 3: Kochi NYE">
+                  <circle cx="122" cy="220" r="6" class="node-ring node-accent" />
+                  <circle cx="122" cy="220" r="3.5" class="node-dot node-dot-accent" />
+                  <text x="112" y="224" text-anchor="end" class="node-label">Kochi · NYE</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-4" tabindex="0" role="button" aria-label="Day 4: Varkala">
+                  <circle cx="154" cy="274" r="5" class="node-ring" />
+                  <circle cx="154" cy="274" r="3" class="node-dot" />
+                  <text x="144" y="276" text-anchor="end" class="node-label">Varkala</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-4" tabindex="0" role="button" aria-label="Day 4: Thiruvananthapuram">
+                  <circle cx="178" cy="302" r="5" class="node-ring" />
+                  <circle cx="178" cy="302" r="3" class="node-dot" />
+                  <text x="168" y="307" text-anchor="end" class="node-label">Trivandrum</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-5" tabindex="0" role="button" aria-label="Day 5: Kanyakumari">
+                  <circle cx="224" cy="328" r="5.5" class="node-ring" />
+                  <circle cx="224" cy="328" r="3" class="node-dot" />
+                  <text x="234" y="332" class="node-label">Kanyakumari</text>
+                </g>
+
+                <g class="atlas-node" data-jump-day="day-5" tabindex="0" role="button" aria-label="Day 5: Madurai">
+                  <circle cx="252" cy="214" r="5.5" class="node-ring" />
+                  <circle cx="252" cy="214" r="3" class="node-dot" />
+                  <text x="262" y="217" class="node-label">Madurai · 2 Jan</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Real Destination Strip Inside the Atlas Card -->
+            <div class="atlas-thumbs" aria-label="Trip preview photos">
+              <figure class="atlas-thumb">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kolukkumalai.jpg?width=600" alt="Kolukkumalai tea hills at sunrise near Munnar" loading="eager" />
+                <figcaption>Kolukkumalai</figcaption>
+              </figure>
+              <figure class="atlas-thumb">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Athirapally_Waterfalls%2C_Chalakudy_-_The_Mighty_Falls.jpg?width=600" alt="Athirappilly Waterfalls in Thrissur, Kerala" loading="eager" />
+                <figcaption>Athirappilly</figcaption>
+              </figure>
+              <figure class="atlas-thumb">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Varkala_beach_from_Cliff.jpeg?width=600" alt="Varkala Cliff overlooking the Arabian Sea" loading="eager" />
+                <figcaption>Varkala Cliff</figcaption>
+              </figure>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Filter Controls Bar -->
+    <section class="controls-bar" aria-label="Day and category filters">
+      <div class="container controls-inner">
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Filter by day">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="filter-row">
+          <div class="category-pills" id="categoryPills" role="group" aria-label="Filter by stop category">
+            <button type="button" class="cat-pill active" data-category="all">All stops</button>
+            <button type="button" class="cat-pill" data-category="nature">Hills &amp; nature</button>
+            <button type="button" class="cat-pill" data-category="water">Falls &amp; beaches</button>
+            <button type="button" class="cat-pill" data-category="temple">Temples &amp; spiritual</button>
+            <button type="button" class="cat-pill" data-category="transit">Transit &amp; rail</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Search stops or cities" aria-label="Search stops or cities" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Day-by-Day Route Timeline -->
+    <section class="itinerary-section">
+      <div class="container">
+        <div id="itineraryContainer" class="itinerary-container">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Essential Timings & Bookings -->
+    <section class="checklist-section" id="routeSection">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Essential timings and bookings</h2>
+          <p class="section-sub">Closing windows and advance reservations noted in the itinerary</p>
+        </div>
+
+        <div class="checklist-grid" id="checklistGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span class="footer-brand">Keralam Trip · 29 Dec 2026 – 3 Jan 2027</span>
+        <span class="footer-note">Calendar events carry 30-minute and 10-minute alerts in IST (UTC+05:30). Layout refined with unslop by @heydamir (CC BY 4.0)</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnAddAllCalendarFooter">
+        Add to Calendar
+      </button>
+    </div>
+  </footer>
+
+  <!-- Calendar & Alert Guide Modal -->
+  <div class="modal-backdrop" id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="calendarModalTitle">Calendar alerts setup</h3>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          <strong>Add to Calendar</strong> creates a standard calendar file (<code>Keralam-Trip-2026-2027.ics</code>) containing all 21 stops in IST with two built-in reminders on every event:
+        </p>
+        <ul class="alert-rules-list">
+          <li><span class="rule-time">30 min before</span> Wrap up the previous stop and prepare for transit</li>
+          <li><span class="rule-time">10 min before</span> Final departure and boarding notice</li>
+        </ul>
+
+        <div class="import-steps">
+          <div class="import-step">
+            <h4>Apple Calendar (iPhone or Mac)</h4>
+            <p>Open the downloaded <code>.ics</code> file and select Add All. Both 30-minute and 10-minute alerts attach automatically.</p>
+          </div>
+          <div class="import-step">
+            <h4>Google Calendar</h4>
+            <p>Import the file in <a href="https://calendar.google.com/calendar/u/0/r/settings/export" target="_blank" rel="noopener noreferrer">Google Calendar Import</a> to add all 21 stops at once with 30-minute and 10-minute alerts.</p>
+          </div>
+          <div class="import-step">
+            <h4>Browser notifications</h4>
+            <p>Keep this tab open during travel to receive on-device alerts at 30 minutes and 10 minutes before each stop.</p>
+            <div class="notif-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnEnableNotifications">
+                Enable browser notifications
+              </button>
+              <span class="notif-status" id="notifStatus"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseModalFooter">Close</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnModalDownloadIcs">Add to Calendar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Custom Photo Replacement -->
+  <input type="file" id="customPhotoInput" accept="image/*" hidden />
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
