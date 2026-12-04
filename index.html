@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <!-- Quiet Single-Row Header -->
@@ -266,43 +265,41 @@
       </div>
       <div class="modal-body">
         <p>
-          Add all <strong>21 stops</strong> (29 Dec 2026 – 3 Jan 2027, IST) directly to your calendar without downloading or uploading files manually.
+          All <strong>21 stops</strong> (29 Dec 2026 – 3 Jan 2027, IST) with <strong>30-minute</strong> and <strong>10-minute</strong> alerts are included in one calendar file (<code>Keralam-Trip-2026-2027.ics</code>).
         </p>
 
         <div class="import-steps">
           <div class="import-step">
-            <h4>Direct calendar subscription (1 click)</h4>
-            <p>Opens your calendar app directly to add all dates and times from the live site.</p>
+            <h4>Add all 21 stops to your calendar</h4>
             <div class="calendar-direct-actions">
-              <a class="btn btn-primary btn-sm" id="btnGoogleCalDirect" href="https://calendar.google.com/calendar/r?cid=https%3A%2F%2Flokeshgovula.github.io%2Fkeralam-tamilam-trip%2Fkeralam-trip.ics" target="_blank" rel="noopener noreferrer">
-                Open Google Calendar
-              </a>
-              <a class="btn btn-secondary btn-sm" id="btnWebcalDirect" href="webcal://lokeshgovula.github.io/keralam-tamilam-trip/keralam-trip.ics">
-                Apple / Outlook (webcal)
+              <button type="button" class="btn btn-primary btn-sm" id="btnModalDownloadIcs">
+                Download the trip calendar
+              </button>
+              <a class="btn btn-secondary btn-sm" href="https://calendar.google.com/calendar/r/settings/export" target="_blank" rel="noopener noreferrer">
+                Google Calendar import
               </a>
             </div>
-            <p class="sync-status" id="directSubscribeStatus"></p>
-            <p class="step-note">Requires <code>keralam-trip.ics</code> to be live on GitHub Pages. Google URL subscriptions sync dates and times without custom 30m/10m popups; use Google Calendar auto-sync below for 30m and 10m reminders.</p>
+            <p class="sync-status">
+              Note: Import the downloaded file (<code>Keralam-Trip-2026-2027.ics</code>) after redirecting to the Google Calendar import page. On iPhone or Mac, open the downloaded file and tap <strong>Add All</strong>.
+            </p>
           </div>
 
           <div class="import-step">
-            <h4>Google Calendar auto-sync with 30m &amp; 10m alerts</h4>
-            <p>Connect your Google Cloud OAuth Client ID once to insert all 21 stops directly into your primary Google Calendar with automatic <strong>30-min</strong> and <strong>10-min</strong> popup reminders.</p>
-            <div class="oauth-row">
-              <input type="text" class="oauth-input" id="googleClientIdInput" placeholder="Paste Google OAuth Client ID" aria-label="Google OAuth Client ID" />
-              <button type="button" class="btn btn-primary btn-sm" id="btnSyncGoogleApi">
-                Sync to Google Calendar
+            <h4>Subscribe or add individual stops</h4>
+            <div class="calendar-direct-actions">
+              <a class="btn btn-secondary btn-sm" id="btnWebcalDirect" href="webcal://lokeshgovula.github.io/keralam-tamilam-trip/keralam-trip.ics">
+                Subscribe (webcal)
+              </a>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnCopyFeedUrl">
+                Copy feed URL
               </button>
             </div>
-            <p class="sync-status" id="googleSyncStatus"></p>
-            <details class="oauth-help">
-              <summary>How to get a free Google OAuth Client ID (1 min)</summary>
-              <ol>
-                <li>Open <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a> and enable <strong>Google Calendar API</strong>.</li>
-                <li>Go to <strong>Credentials → Create Credentials → OAuth client ID → Web application</strong>.</li>
-                <li>Add Authorized JavaScript origins: <code>https://lokeshgovula.github.io</code> and <code>http://127.0.0.1:8765</code>.</li>
-                <li>Copy the Client ID ending in <code>.apps.googleusercontent.com</code> and paste it above.</li>
-              </ol>
+            <p class="sync-status" id="directSubscribeStatus"></p>
+            <details class="modal-details">
+              <summary>Or add individual stops in Google Calendar</summary>
+              <div class="modal-stops-list" id="modalStopsList">
+                <!-- Populated by app.js -->
+              </div>
             </details>
           </div>
 
@@ -318,8 +315,7 @@
           </div>
         </div>
       </div>
-      <div class="modal-footer modal-footer--split">
-        <button type="button" class="btn-text-link" id="btnModalDownloadIcs">Offline fallback: download .ics</button>
+      <div class="modal-footer">
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseModalFooter">Close</button>
       </div>
     </div>

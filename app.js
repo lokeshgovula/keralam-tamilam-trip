@@ -4,8 +4,6 @@
    ========================================================================== */
 
 const STORAGE_PHOTOS_KEY = "keralam_trip_custom_photos_v1";
-const STORAGE_GCAL_CLIENT_KEY = "keralam_trip_google_client_id_v1";
-const DEFAULT_GOOGLE_CLIENT_ID = ""; // Optional: paste your Google Cloud OAuth 2.0 Web Client ID for instant 1-click Google Calendar API sync
 const FALLBACK_PUBLIC_ICS_HOST = "lokeshgovula.github.io/keralam-tamilam-trip";
 
 const ICONS = {
@@ -893,23 +891,6 @@ function scheduleTrackerUpdate() {
    Event Wiring
    ========================================================================== */
 
-function getSavedGoogleClientId() {
-  if (DEFAULT_GOOGLE_CLIENT_ID) return DEFAULT_GOOGLE_CLIENT_ID.trim();
-  try {
-    return (localStorage.getItem(STORAGE_GCAL_CLIENT_KEY) || "").trim();
-  } catch {
-    return "";
-  }
-}
-
-function saveGoogleClientId(clientId) {
-  try {
-    localStorage.setItem(STORAGE_GCAL_CLIENT_KEY, clientId.trim());
-  } catch {
-    // Ignore storage quota errors
-  }
-}
-
 function getLiveHttpsIcsUrl() {
   if (window.location.protocol === "https:") {
     const baseDir = window.location.pathname.replace(/[^/]*$/, "");
@@ -922,142 +903,13 @@ function getLiveWebcalUrl() {
   return getLiveHttpsIcsUrl().replace(/^https:/, "webcal:");
 }
 
-function getGoogleSubscribeUrl() {
-  return `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(getLiveHttpsIcsUrl())}`;
-}
-
-async function upsertStopToGoogleCalendar(accessToken, stop) {
-  const mapUrl = mapsLink(stop.mapQuery);
-  const extraAlerts = stop.alerts.map((a) => `• ${a.text}`).join("\n");
-  const description = [
-    stop.transitBadge ? `Route: ${stop.transitBadge}` : "",
-    stop.description,
-    extraAlerts,
-    `Google Maps: ${mapUrl}`
-  ]
-    .filter(Boolean)
-    .join("\n\n");
-
-  const eventPayload = {
-    summary: stop.title,
-    location: stop.location,
-    description,
-    start: { dateTime: stop.startIso, timeZone: "Asia/Kolkata" },
-    end: { dateTime: stop.endIso, timeZone: "Asia/Kolkata" },
-    reminders: {
-      useDefault: false,
-      overrides: [
-        { method: "popup", minutes: 30 },
-        { method: "popup", minutes: 10 }
-      ]
-    },
-    extendedProperties: {
-      private: {
-        keralamTrip: "2026-2027",
-        keralamStopId: stop.id
-      }
-    }
-  };
-
-  const searchParams = new URLSearchParams({
-    privateExtendedProperty: `keralamStopId=${stop.id}`,
-    maxResults: "1"
-  });
-  const listRes = await fetch(
-    `https://www.googleapis.com/calendar/v3/calendars/primary/events?${searchParams.toString()}`,
-    { headers: { Authorization: `Bearer ${accessToken}` } }
-  );
-  if (!listRes.ok) {
-    throw new Error(`Calendar lookup failed (${listRes.status})`);
-  }
-  const listData = await listRes.json();
-  const existing = listData.items && listData.items[0];
-
-  const endpoint = existing
-    ? `https://www.googleapis.com/calendar/v3/calendars/primary/events/${encodeURIComponent(existing.id)}`
-    : "https://www.googleapis.com/calendar/v3/calendars/primary/events";
-
-  const writeRes = await fetch(endpoint, {
-    method: existing ? "PATCH" : "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(eventPayload)
-  });
-
-  if (!writeRes.ok) {
-    throw new Error(`Calendar write failed (${writeRes.status})`);
-  }
-}
-
-function syncAllToGoogleCalendar(clientId) {
-  const statusEl = document.getElementById("googleSyncStatus");
-  const cleanId = (clientId || getSavedGoogleClientId()).trim();
-
-  if (!cleanId) {
-    openModal();
-    if (statusEl) {
-      statusEl.textContent = "Enter your Google OAuth Client ID to sync 30m & 10m popup reminders, or click Open Google Calendar above";
-    }
-    return;
-  }
-
-  if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-    openModal();
-    if (statusEl) {
-      statusEl.textContent = "Google Sign-In script is still loading or blocked offline";
-    }
-    showToast("Google Sign-In unavailable offline");
-    return;
-  }
-
-  saveGoogleClientId(cleanId);
-  if (statusEl) statusEl.textContent = "Waiting for Google sign-in";
-
-  const tokenClient = window.google.accounts.oauth2.initTokenClient({
-    client_id: cleanId,
-    scope: "https://www.googleapis.com/auth/calendar.events",
-    callback: async (tokenResponse) => {
-      if (tokenResponse.error || !tokenResponse.access_token) {
-        if (statusEl) statusEl.textContent = "Google sign-in was cancelled or denied";
-        return;
-      }
-
-      const accessToken = tokenResponse.access_token;
-      try {
-        for (let i = 0; i < TRIP_STOPS.length; i++) {
-          const msg = `Syncing ${i + 1} of ${TRIP_STOPS.length} stops to Google Calendar`;
-          if (statusEl) statusEl.textContent = msg;
-          showToast(msg);
-          await upsertStopToGoogleCalendar(accessToken, TRIP_STOPS[i]);
-        }
-        if (statusEl) {
-          statusEl.innerHTML = `Synced all ${TRIP_STOPS.length} stops with 30m &amp; 10m alerts. <a href="https://calendar.google.com/calendar/u/0/r/week/2026/12/29" target="_blank" rel="noopener noreferrer">Open Google Calendar</a>`;
-        }
-        showToast(`Added all ${TRIP_STOPS.length} stops to Google Calendar`);
-      } catch (err) {
-        if (statusEl) statusEl.textContent = `Sync error: ${err.message}`;
-        showToast("Could not sync some stops to Google Calendar");
-      }
-    }
-  });
-
-  tokenClient.requestAccessToken({ prompt: "consent" });
+function triggerFullTripDownload() {
+  downloadIcsFile(TRIP_STOPS, "Keralam-Trip-2026-2027.ics");
+  showToast(`Saved all ${TRIP_STOPS.length} stops with 30-min and 10-min calendar alerts`);
 }
 
 function handleAddToCalendarClick() {
-  const clientId = getSavedGoogleClientId();
-  if (clientId) {
-    syncAllToGoogleCalendar(clientId);
-  } else {
-    openModal();
-  }
-}
-
-function triggerFullTripDownload() {
-  downloadIcsFile(TRIP_STOPS, "Keralam-Trip-2026-2027.ics");
-  showToast(`Saved ${TRIP_STOPS.length} stops with 30-min and 10-min calendar alerts`);
+  openModal();
 }
 
 function selectDay(dayId, shouldScroll = false) {
@@ -1069,27 +921,48 @@ function selectDay(dayId, shouldScroll = false) {
   }
 }
 
-let isLiveIcsAvailable = false;
+function buildGoogleTemplateUrl(stop) {
+  const mapUrl = mapsLink(stop.mapQuery);
+  const details = `${stop.transitBadge ? stop.transitBadge + "\n\n" : ""}${stop.description}\n\nGoogle Maps: ${mapUrl}`;
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: stop.title,
+    dates: `${toIcsUtc(stop.startIso)}/${toIcsUtc(stop.endIso)}`,
+    location: stop.location,
+    details
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
 
-async function checkLiveIcsAvailability() {
-  const directStatusEl = document.getElementById("directSubscribeStatus");
-  const liveIcsUrl = getLiveHttpsIcsUrl();
-  try {
-    const res = await fetch(liveIcsUrl, { method: "HEAD", cache: "no-store" });
-    isLiveIcsAvailable = res.ok;
-  } catch {
-    isLiveIcsAvailable = false;
-  }
-  if (!isLiveIcsAvailable && directStatusEl && !directStatusEl.textContent) {
-    directStatusEl.classList.add("sync-status--warn");
-    directStatusEl.textContent =
-      `Live feed not published yet at ${liveIcsUrl}. Push develop and enable GitHub Pages to activate 1-click URL subscription, or use Google Calendar auto-sync below.`;
-  }
+function renderModalStopsList() {
+  const container = document.getElementById("modalStopsList");
+  if (!container) return;
+  const dayMap = Object.fromEntries(TRIP_DAYS.map((d) => [d.id, d]));
+
+  container.innerHTML = TRIP_STOPS.map((stop) => {
+    const day = dayMap[stop.dayId];
+    const shortDate = day ? day.dateLabel.split(" · ")[0] : "";
+    return `
+      <div class="modal-stop-item">
+        <div class="modal-stop-meta">
+          <span class="modal-stop-time">${shortDate} · ${stop.displayTime}</span>
+          <span class="modal-stop-title">${stop.title}</span>
+        </div>
+        <a
+          class="btn btn-secondary btn-sm"
+          href="${buildGoogleTemplateUrl(stop)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add
+        </a>
+      </div>
+    `;
+  }).join("");
 }
 
 function openModal() {
   document.getElementById("calendarModal").hidden = false;
-  checkLiveIcsAvailability();
 }
 
 function closeModal() {
@@ -1102,6 +975,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDayTabs();
   renderItinerary();
   renderChecklist();
+  renderModalStopsList();
 
   window.addEventListener("scroll", scheduleTrackerUpdate, { passive: true });
   window.addEventListener("resize", scheduleTrackerUpdate);
@@ -1172,40 +1046,32 @@ document.addEventListener("DOMContentLoaded", () => {
     reader.readAsDataURL(file);
   });
 
-  // Direct Add to Calendar buttons (auto-sync via Google API if configured, else open direct calendar options)
+  // One-click Add to Calendar buttons (.ics with 30m & 10m alerts + quick calendar guide)
   document.getElementById("btnAddAllCalendarTop").addEventListener("click", handleAddToCalendarClick);
   document.getElementById("btnAddAllCalendarHero").addEventListener("click", handleAddToCalendarClick);
   document.getElementById("btnAddAllCalendarFooter").addEventListener("click", handleAddToCalendarClick);
   document.getElementById("btnModalDownloadIcs").addEventListener("click", triggerFullTripDownload);
 
-  // Direct subscription links & Google Calendar OAuth sync controls
-  const googleDirectBtn = document.getElementById("btnGoogleCalDirect");
+  // Direct subscription links
   const webcalDirectBtn = document.getElementById("btnWebcalDirect");
+  const copyFeedBtn = document.getElementById("btnCopyFeedUrl");
   const directStatusEl = document.getElementById("directSubscribeStatus");
-  if (googleDirectBtn) {
-    googleDirectBtn.href = getGoogleSubscribeUrl();
-    googleDirectBtn.addEventListener("click", (e) => {
-      if (!isLiveIcsAvailable) {
-        e.preventDefault();
-        if (directStatusEl) {
-          directStatusEl.classList.add("sync-status--warn");
-          directStatusEl.textContent =
-            `Not live yet at ${getLiveHttpsIcsUrl()} (commit & push develop and enable GitHub Pages first). Use Google Calendar auto-sync below to add all 21 stops right now with 30m & 10m alerts.`;
-        }
-        showToast("Live .ics feed is not published on GitHub Pages yet");
-      }
-    });
-  }
   if (webcalDirectBtn) webcalDirectBtn.href = getLiveWebcalUrl();
 
-  const clientIdInput = document.getElementById("googleClientIdInput");
-  if (clientIdInput) {
-    clientIdInput.value = getSavedGoogleClientId();
-  }
-  const syncGoogleApiBtn = document.getElementById("btnSyncGoogleApi");
-  if (syncGoogleApiBtn) {
-    syncGoogleApiBtn.addEventListener("click", () => {
-      syncAllToGoogleCalendar(clientIdInput ? clientIdInput.value : "");
+  if (copyFeedBtn) {
+    copyFeedBtn.addEventListener("click", async () => {
+      const feedUrl = getLiveHttpsIcsUrl();
+      try {
+        await navigator.clipboard.writeText(feedUrl);
+        if (directStatusEl) {
+          directStatusEl.textContent = `Copied: ${feedUrl}`;
+        }
+        showToast("Copied calendar feed URL");
+      } catch {
+        if (directStatusEl) {
+          directStatusEl.textContent = `Feed URL: ${feedUrl}`;
+        }
+      }
     });
   }
 
